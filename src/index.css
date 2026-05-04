@@ -11,13 +11,13 @@
 
 html, body, #root {
   height: 100%;
-  background: #0a0a0b;
-  color: #e6e6e6;
+  background: #fafaf9;
+  color: #1c1917;
 }
 
 ::selection {
-  background: rgba(255, 107, 0, 0.35);
-  color: #fff;
+  background: rgba(234, 88, 12, 0.18);
+  color: #1c1917;
 }
 
 .mono {
@@ -27,11 +27,34 @@ html, body, #root {
 
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(28,25,23,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28,25,23,0.04) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
-.scroll-thin::-webkit-scrollbar-thumb { background: #2a2a2d; border-radius: 4px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
 .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+.demo-only {
+  cursor: not-allowed;
+  position: relative;
+}
+.demo-only::after {
+  content: "demo";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 9px;
+  font-family: "JetBrains Mono", monospace;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  border-radius: 4px;
+  padding: 1px 4px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 120ms;
+  pointer-events: none;
+}
+.demo-only:hover::after { opacity: 1; }
