@@ -36,25 +36,39 @@ html, body, #root {
 .scroll-thin::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
 .scroll-thin::-webkit-scrollbar-track { background: transparent; }
 
-.demo-only {
-  cursor: not-allowed;
-  position: relative;
-}
-.demo-only::after {
-  content: "demo";
+/* Tooltip — pure CSS hover popover */
+.tip { position: relative; display: inline-flex; }
+.tip > .tip-body {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  font-size: 9px;
-  font-family: "JetBrains Mono", monospace;
-  background: #fff7ed;
-  color: #c2410c;
-  border: 1px solid #fed7aa;
-  border-radius: 4px;
-  padding: 1px 4px;
-  line-height: 1;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  min-width: 200px;
+  max-width: 260px;
+  padding: 8px 10px;
+  background: #1c1917;
+  color: #fafaf9;
+  font-size: 11.5px;
+  line-height: 1.45;
+  border-radius: 6px;
   opacity: 0;
-  transition: opacity 120ms;
   pointer-events: none;
+  transition: opacity 120ms, transform 120ms;
+  z-index: 50;
+  box-shadow: 0 4px 12px -4px rgba(0,0,0,0.25);
+  text-align: left;
+  font-weight: 400;
 }
-.demo-only:hover::after { opacity: 1; }
+.tip > .tip-body::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1c1917;
+}
+.tip:hover > .tip-body {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
